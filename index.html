@@ -748,7 +748,21 @@
           msg.textContent = "Impossible de charger les matchs (réseau ou blocage). Utilisez la recherche joueur.";
         }
       }
-
+      function extractAthletesFromRoster(rosterJson, teamAbbr) {
+        const list = [];
+        const pushAthlete = (a) => {
+          if (a && a.id && a.fullName) {
+            list.push({ id: String(a.id), name: String(a.fullName), team: teamAbbr });
+          }
+        };
+        (rosterJson.athletes || []).forEach((entry) => {
+          pushAthlete(entry);
+          if (Array.isArray(entry.items)) {
+            entry.items.forEach(pushAthlete);
+          }
+        });
+        return list;
+      }
       async function loadGameRoster() {
         const sel = document.getElementById("propGameSelect");
         const opt = sel.options[sel.selectedIndex];
@@ -763,10 +777,8 @@
             const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${espnSportPath(league)}/teams/${tid}/roster`);
             const d = await r.json();
             const teamAbbr = (d.team && d.team.abbreviation) || "";
-            (d.athletes || []).forEach((a) => {
-              if (a.id && a.fullName) athletes.push({ id: a.id, name: a.fullName, team: teamAbbr });
-            });
-          }
+                        athletes.push(...extractAthletesFromRoster(d, teamAbbr));
+            
           const pSel = document.getElementById("propPlayerSelect");
           pSel.innerHTML = `<option value="">-- Joueur (${athletes.length}) --</option>` + athletes.map((a) => `<option value="${a.id}" data-name="${esc(a.name)}" data-team="${esc(a.team)}">${esc(a.name)} (${esc(a.team)})</option>`).join("");
           msg.textContent = `${athletes.length} joueurs chargés pour ${opt.dataset.label || "le match"}.`;
@@ -786,8 +798,10 @@
           if (!tid) continue;
           const rr = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${espnSportPath(league)}/teams/${tid}/roster`);
           const rd = await rr.json();
-          const hit = (rd.athletes || []).find((a) => String(a.fullName || "").toLowerCase().includes(q));
-          if (hit) return { id: hit.id, name: hit.fullName, team: (rd.team && rd.team.abbreviation) || "" };
+                    const teamAbbr = (rd.team && rd.team.abbreviation) || "";
+          const roster = extractAthletesFromRoster(rd, teamAbbr);
+          const hit = roster.find((a) => a.name.toLowerCase().includes(q));
+          if (hit) return hit;
         }
         return null;
       }
