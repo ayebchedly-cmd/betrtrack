@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>BetrTrack Pro v2</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131926;
+      --surface-2: #1a2334;
+      --border: #263248;
+      --text: #eef2f8;
+      --muted: #93a2bc;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --radius: 14px;
+      --nav-h: 66px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 14px calc(var(--nav-h) + 28px);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #16a34a, #0ea5e9);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .pill-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pos { color: var(--accent); }
+    .neg { color: var(--danger); }
+    .warn-txt { color: var(--warn); }
+    .info-txt { color: var(--info); }
+
+    .alert {
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      border: 1px solid transparent;
+    }
+
+    .alert-warn {
+      background: var(--warn-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+
+    .alert-danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+    }
+
+    .alert-ok {
+      background: var(--accent-soft);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+    }
+
+    .alert-info {
+      background: var(--info-soft);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--info);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+    }
+
+    .btn-primary {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      min-height: 32px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .bet-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .bet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .bet-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .bet-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .b-won { background: var(--accent-soft); color: #86efac; }
+    .b-lost { background: var(--danger-soft); color: #fca5a5; }
+    .b-pending { background: var(--warn-soft); color: #fcd34d; }
+    .b-void { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
+    .b-tag { background: var(--info-soft); color: #7dd3fc; }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      text-align: center;
+    }
+
+    .metric-box .m-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .metric-box .m-val {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background: rgba(13, 19, 31, 0.96);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-icon {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .chart-canvas {
+      width: 100%;
+      height: 190px;
+      display: block;
+      background: var(--surface-2);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 60;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">BT</div>
+        <div>
+          <h1>BetrTrack Pro v2</h1>
+          <p id="statusSubtitle">Suivi P&amp;L · Radar Pépites · Règles Bet365</p>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" id="btnQuickNew">+ Pari</button>
+    </header>
+
+    <div id="demoBanner" class="alert alert-info hidden">
+      <strong>Données de démonstration actives :</strong> ces tickets servent d'exemple initial. Vous pouvez les effacer en un clic dans <em>Analytics &amp; Réglages</em>.
+    </div>
+
+    <div id="stopLossBanner" class="alert alert-danger hidden"></div>
+
+    <!-- VUE 1 : DASHBOARD -->
+    <section id="view-dashboard">
+      <div class="pill-row" id="periodPills">
+        <button class="pill active" data-period="all">Tout</button>
+        <button class="pill" data-period="today">Aujourd'hui</button>
+        <button class="pill" data-period="7d">7 jours</button>
+        <button class="pill" data-period="30d">30 jours</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">P&amp;L Net (Unités)</div>
+          <div class="kpi-val" id="kpiPnlUnits">0.00u</div>
+          <div class="kpi-sub" id="kpiPnlCad">0.00 CAD</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">ROI</div>
+          <div class="kpi-val" id="kpiRoi">0.0%</div>
+          <div class="kpi-sub" id="kpiVolume">0.00u misées</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Win Rate</div>
+          <div class="kpi-val" id="kpiWinRate">0.0%</div>
+          <div class="kpi-sub" id="kpiRecord">0W - 0L</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">CLV Moyen</div>
+          <div class="kpi-val" id="kpiClv">N/A</div>
+          <div class="kpi-sub" id="kpiBankroll">BR : 100.00u</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Courbe de P&amp;L cumulé (unités)</span>
+          <span class="badge b-tag" id="chartSummaryTag">0 ticket</span>
+        </div>
+        <canvas id="pnlCanvas" class="chart-canvas" width="680" height="190"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Meilleures pépites en radar</span>
+          <button class="btn btn-sm" id="btnGoRadar">Ouvrir Radar</button>
+        </div>
+        <div id="dashTopGems"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Derniers tickets</span>
+          <button class="btn btn-sm" id="btnGoJournal">Tout voir</button>
+        </div>
+        <div id="dashRecentBets"></div>
+      </div>
+    </section>
+
+    <!-- VUE 2 : RADAR PÉPITES & CALCULATEUR EV -->
+    <section id="view-radar" class="hidden">
+      <div class="card">
+        <div class="card-title"><span>Parseur rapide de pépite</span></div>
+        <label for="radarQuickInput">Coller une ligne (ex. : NHL | VGK ML + O5.5 | @2.45 | 52% | 2 | Late Night)</label>
+        <input id="radarQuickInput" type="text" placeholder="Sport | Sélection | @cote ou -120 | prob% | sélections | Canal" />
+        <div class="btn-row">
+          <button class="btn btn-secondary btn-sm" id="btnParseRadar">Analyser la ligne</button>
+          <button class="btn btn-sm" id="btnClearRadar">Réinitialiser</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Calculateur EV, Corrélation &amp; Règles Bet365</span></div>
+        <div class="form-grid form-grid-2">
+          <div>
+            <label for="oppSport">Sport</label>
+            <select id="oppSport">
+              <option value="NHL">NHL</option>
+              <option value="NBA">NBA</option>
+              <option value="MLB">MLB</option>
+              <option value="Football">Football</option>
+              <option value="Tennis">Tennis</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <div>
+            <label for="oppCanal">Canal / Radar</label>
+            <select id="oppCanal">
+              <option value="Late Night">Late Night (21h00 EST)</option>
+              <option value="Pré-Match">Pré-Match (16h30 EST)</option>
+              <option value="Matinal">Matinal (10h00 EST)</option>
+              <option value="NBA Live">NBA Live</option>
+              <option value="MLB Totaux">MLB Totaux</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-2" style="margin-top:10px;">
+          <div>
+            <label for="oppEvent">Affiche / Match</label>
+            <input id="oppEvent" type="text" placeholder="Ex. Golden Knights @ Sharks" />
+          </div>
+          <div>
+            <label for="oppSelection">Sélection / Marché</label>
+            <input id="oppSelection" type="text" placeholder="Ex. VGK ML + Plus de 5.5 buts" />
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-3" style="margin-top:10px;">
+          <div>
+            <label for="oppOddsRaw">Cote (décimale ou US)</label>
+            <input id="oppOddsRaw" type="text" inputmode="decimal" value="2.45" />
+          </div>
+          <div>
+            <label for="oppProb">Probabilité estimée (%)</label>
+            <input id="oppProb" type="number" step="0.1" min="1" max="99" value="46.0" />
+          </div>
+          </div>
+          <div>
+            <label for="oppLegs">Nb sélections (legs)</label>
+            <input id="oppLegs" type="number" min="1" max="12" value="2" />
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-2" style="margin-top:10px;">
+          <div>
+            <label for="oppIsBuilder">Type de pari</label>
+            <select id="oppIsBuilder">
+              <option value="true">Bet Builder (cible 2.10–3.00, 2 max)</option>
+              <option value="false">Simple / Total / Live</option>
+            </select>
+          </div>
+          <div>
+            <label for="oppCorr">Ajustement corrélation (<span id="oppCorrVal">1.00</span>x)</label>
+            <input id="oppCorr" type="range" min="0.85" max="1.15" step="0.01" value="1.00" />
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label for="oppNote">Contexte / Corrélation (gardien, blessures, rythme — saisie manuelle)</label>
+          <input id="oppNote" type="text" placeholder="Ex. Gardien partant confirmé, corrélation score/victoire" />
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="m-lbl">EV Estimée</div>
+            <div class="m-val" id="calcEv">+0.0%</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-lbl">Edge vs Implicite</div>
+            <div class="m-val" id="calcEdge">+0.0%</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-lbl">Mise Kelly Suggérée</div>
+            <div class="m-val" id="calcStake">0.00u</div>
+          </div>
+        </div>
+
+        <div class="alert alert-info" id="calcSummaryBox">
+          Score Pépite : <strong id="calcScore">0/100</strong> · Cote décimale : <strong id="calcDecOdds">2.45</strong> · Prob. implicite : <strong id="calcImpProb">40.82%</strong>
+        </div>
+
+        <div id="calcFlagsBox"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="btnSaveGem">Ajouter au Radar</button>
+          <button class="btn btn-primary" id="btnSendGemToJournal">Envoyer au Journal (Pending)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Pépites enregistrées sur le Radar</span></div>
+        <div id="radarList"></div>
+      </div>
+    </section>
+
+    <!-- VUE 3 : JOURNAL DES PARIS -->
+    <section id="view-journal" class="hidden">
+      <div class="card">
+        <div class="card-title"><span>Filtres du Journal</span></div>
+        <div class="form-grid form-grid-3">
+          <div>
+            <label for="filterStatus">Statut</label>
+            <select id="filterStatus">
+              <option value="ALL">Tous</option>
+              <option value="PENDING">Pending</option>
+              <option value="WON">Won</option>
+              <option value="LOST">Lost</option>
+              <option value="VOID">Void</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterSport">Sport</label>
+            <select id="filterSport">
+              <option value="ALL">Tous les sports</option>
+              <option value="NHL">NHL</option>
+              <option value="NBA">NBA</option>
+              <option value="MLB">MLB</option>
+              <option value="Football">Football</option>
+              <option value="Tennis">Tennis</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterSearch">Recherche</label>
+            <input id="filterSearch" type="text" placeholder="Équipe, marché, canal..." />
+          </div>
+        </div>
+      </div>
+
+      <div id="journalList"></div>
+    </section>
+
+    <!-- VUE 4 : ANALYTICS & PARAMÈTRES -->
+    <section id="view-analytics" class="hidden">
+      <div class="card">
+        <div class="card-title"><span>Performance par Canal / Radar</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Canal</th>
+                <th>Paris</th>
+                <th>Win%</th>
+                <th>P&amp;L (u)</th>
+                <th>ROI</th>
+              </tr>
+            </thead>
+            <tbody id="tableByCanal"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Performance par Sport</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sport</th>
+                <th>Paris</th>
+                <th>Win%</th>
+                <th>P&amp;L (u)</th>
+                <th>ROI</th>
+              </tr>
+            </thead>
+            <tbody id="tableBySport"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Réglages Bankroll &amp; Règles Bet365</span></div>
+        <div class="form-grid form-grid-2">
+          <div>
+            <label for="setBankroll">Bankroll initiale (unités)</label>
+            <input id="setBankroll" type="number" step="1" min="1" />
+          </div>
+          <div>
+            <label for="setUnitCad">Valeur 1 unité (CAD)</label>
+            <input id="setUnitCad" type="number" step="1" min="1" />
+          </div>
+          <div>
+            <label for="setKellyFrac">Fraction de Kelly (ex. 0.25 = 1/4)</label>
+            <input id="setKellyFrac" type="number" step="0.05" min="0.05" max="1" />
+          </div>
+          <div>
+            <label for="setMaxStake">Mise max par pari (unités)</label>
+            <input id="setMaxStake" type="number" step="0.25" min="0.25" />
+          </div>
+          <div>
+            <label for="setStopLoss">Stop-Loss journalier (unités, ex. -5)</label>
+            <input id="setStopLoss" type="number" step="0.5" max="0" />
+          </div>
+          <div>
+            <label for="setBuilderMaxLegs">Max sélections Bet Builder</label>
+            <input id="setBuilderMaxLegs" type="number" step="1" min="1" max="10" />
+          </div>
+          <div>
+            <label for="setMinOdds">Cote min cible Builder</label>
+            <input id="setMinOdds" type="number" step="0.05" min="1.01" />
+          </div>
+          <div>
+            <label for="setMaxOdds">Cote max cible Builder</label>
+            <input id="setMaxOdds" type="number" step="0.05" min="1.01" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnSaveSettings">Enregistrer les réglages</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Sauvegarde &amp; Données (JSON / CSV)</span></div>
+        <p class="bet-meta" id="lastBackupLabel">Dernier export : aucun</p>
+        <div class="btn-row">
+          <button class="btn btn-secondary btn-sm" id="btnExportJson">Exporter JSON</button>
+          <button class="btn btn-secondary btn-sm" id="btnExportCsv">Exporter CSV</button>
+          <label class="btn btn-sm" style="margin:0;">
+            Importer JSON
+            <input type="file" id="inputImportJson" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-sm" id="btnClearDemo">Effacer données démo</button>
+          <button class="btn btn-danger btn-sm" id="btnResetAll">Tout réinitialiser</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODALE AJOUT / ÉDITION TICKET -->
+  <div id="betModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:50;padding:14px;overflow-y:auto;">
+    <div class="card" style="max-width:560px;margin:18px auto;">
+      <div class="card-title">
+        <span id="modalTitle">Nouveau Pari</span>
+        <button class="btn btn-sm" id="btnCloseModal">Fermer</button>
+      </div>
+      <input type="hidden" id="editBetId" />
+      <div class="form-grid form-grid-2">
+        <div>
+          <label for="betSport">Sport</label>
+          <select id="betSport">
+            <option value="NHL">NHL</option>
+            <option value="NBA">NBA</option>
+            <option value="MLB">MLB</option>
+            <option value="Football">Football</option>
+            <option value="Tennis">Tennis</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+        <div>
+          <label for="betCanal">Canal / Radar</label>
+          <select id="betCanal">
+            <option value="Late Night">Late Night</option>
+            <option value="Pré-Match">Pré-Match</option>
+            <option value="Matinal">Matinal</option>
+            <option value="NBA Live">NBA Live</option>
+            <option value="MLB Totaux">MLB Totaux</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label for="betEvent">Affiche</label>
+        <input id="betEvent" type="text" placeholder="Ex. Golden Knights @ Sharks" />
+      </div>
+      <div style="margin-top:10px;">
+        <label for="betSelection">Sélection</label>
+        <input id="betSelection" type="text" placeholder="Ex. VGK ML + Over 5.5" />
+      </div>
+      <div class="form-grid form-grid-3" style="margin-top:10px;">
+        <div>
+          <label for="betOdds">Cote (déc. ou US)</label>
+          <input id="betOdds" type="text" inputmode="decimal" value="2.20" />
+        </div>
+        <div>
+          <label for="betStake">Mise (unités)</label>
+          <input id="betStake" type="number" step="0.1" min="0.05" value="1.0" />
+        </div>
+        <div>
+          <label for="betStatus">Statut</label>
+          <select id="betStatus">
+            <option value="PENDING">Pending</option>
+            <option value="WON">Won</option>
+            <option value="LOST">Lost</option>
+            <option value="VOID">Void</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid form-grid-2" style="margin-top:10px;">
+        <div>
+          <label for="betClosing">Cote clôture (optionnel)</label>
+          <input id="betClosing" type="text" inputmode="decimal" placeholder="Ex. 2.10" />
+        </div>
+        <div>
+          <label for="betLegs">Nb sélections</label>
+          <input id="betLegs" type="number" min="1" max="12" value="2" />
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label><input type="checkbox" id="betIsBuilder" checked style="width:auto;margin-right:6px;" />Bet Builder</label>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnSubmitBet">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BASSE ANDROID -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="dashboard">
+      <span class="nav-icon">📊</span>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-btn" data-tab="radar">
+      <span class="nav-icon">🎯</span>
+      <span>Radar EV</span>
+    </button>
+    <button class="nav-btn" data-tab="journal">
+      <span class="nav-icon">🧾</span>
+      <span>Journal</span>
+    </button>
+    <button class="nav-btn" data-tab="analytics">
+      <span class="nav-icon">⚙️</span>
+      <span>Analytics</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "betrtrack_pro_v2_state_v1";
+
+      const DEFAULT_RULES = {
+        bankrollUnits: 100,
+        unitValueCad: 25,
+        kellyFraction: 0.25,
+        maxStakeUnits: 2.0,
+        dailyStopLossUnits: -5.0,
+        maxBuilderLegs: 2,
+        targetMinOdds: 2.10,
+        targetMaxOdds: 3.00,
+        minEvPct: 2.0
+      };
+
+      const DEMO_BETS = [
+        {
+          id: "demo-1",
+          isDemo: true,
+          dateIso: new Date(Date.now() - 86400000 * 2).toISOString(),
+          sport: "NHL",
+          canal: "Late Night",
+          event: "Golden Knights @ Sharks",
+          selection: "VGK ML + Plus de 5.5 buts",
+          odds: 2.45,
+          closingOdds: 2.32,
+          stake: 1.0,
+          legs: 2,
+          isBuilder: true,
+          status: "WON",
+          source: "demo"
+        },
+        {
+          id: "demo-2",
+          isDemo: true,
+          dateIso: new Date(Date.now() - 86400000).toISOString(),
+          sport: "NBA",
+          canal: "NBA Live",
+          event: "Nuggets @ Lakers",
+          selection: "Under 226.5 points",
+          odds: 1.91,
+          closingOdds: 1.87,
+          stake: 1.0,
+          legs: 1,
+          isBuilder: false,
+          status: "LOST",
+          source: "demo"
+        },
+        {
+          id: "demo-3",
+          isDemo: true,
+          dateIso: new Date().toISOString(),
+          sport: "NHL",
+          canal: "Pré-Match",
+          event: "Mammoth @ Kings",
+          selection: "UTA ML + Plus de 5.5 buts",
+          odds: 2.55,
+          closingOdds: null,
+          stake: 0.75,
+          legs: 2,
+          isBuilder: true,
+          status: "PENDING",
+          source: "demo"
+        }
+      ];
+
+      const DEMO_GEMS = [
+        {
+          id: "gem-demo-1",
+          isDemo: true,
+          sport: "NHL",
+                    canal: "Late Night",
+          event: "Golden Knights @ Sharks",
+          selection: "VGK ML + Plus de 5.5 buts",
+          odds: 2.45,
+          estProb: 47.0,
+          legs: 2,
+          isBuilder: true,
+          corr: 1.04,
+          note: "Exemple démo — vérifier gardiens & cotes réelles avant mise"
+        }
+      ];
+
+      function parseOdds(raw) {
+        const cleaned = String(raw ?? "").trim().replace(",", ".");
+        if (!cleaned) return NaN;
+        const num = Number(cleaned.replace(/^\+/, ""));
+        if (!Number.isFinite(num) || num === 0) return NaN;
+        if (cleaned.startsWith("+") || cleaned.startsWith("-") || Math.abs(num) >= 100) {
+          if (num >= 100) return +(1 + num / 100).toFixed(3);
+          if (num <= -100) return +(1 + 100 / Math.abs(num)).toFixed(3);
+        }
+        return num > 1 ? +num.toFixed(3) : NaN;
+      }
+
+      function calcPnL(bet) {
+        const stake = Number(bet.stake) || 0;
+        const odds = Number(bet.odds) || 0;
+        if (bet.status === "WON") return +(stake * (odds - 1)).toFixed(3);
+        if (bet.status === "LOST") return +(-stake).toFixed(3);
+        return 0;
+      }
+
+      function calcClvPct(bet) {
+        const odds = Number(bet.odds);
+        const closing = Number(bet.closingOdds);
+        if (!Number.isFinite(odds) || !Number.isFinite(closing) || closing <= 1) return null;
+        return +(((odds / closing) - 1) * 100).toFixed(2);
+      }
+
+      function evaluateGem(gem, rules) {
+        const odds = Number(gem.odds);
+        const corr = Number(gem.corr) || 1;
+        const rawProb = Math.min(99, Math.max(1, Number(gem.estProb) || 0));
+        const adjProbPct = Math.min(99, Math.max(1, +(rawProb * corr).toFixed(2)));
+        const pEst = adjProbPct / 100;
+
+        if (!Number.isFinite(odds) || odds <= 1) {
+          return { valid: false, evPct: 0, edgePct: 0, stakeUnits: 0, impProbPct: 0, score: 0, flags: ["Cote invalide"] };
+        }
+
+        const impProb = 1 / odds;
+        const evPct = +(((pEst * odds) - 1) * 100).toFixed(2);
+        const edgePct = +((pEst - impProb) * 100).toFixed(2);
+
+        const b = odds - 1;
+        const fullKelly = evPct > 0 ? (evPct / 100) / b : 0;
+        const fracKelly = fullKelly * (Number(rules.kellyFraction) || 0.25);
+        const rawStake = fracKelly * (Number(rules.bankrollUnits) || 100);
+        const stakeUnits = evPct >= (Number(rules.minEvPct) || 0)
+          ? Math.min(Number(rules.maxStakeUnits) || 2, Math.max(0.05, +(Math.round(rawStake * 20) / 20).toFixed(2)))
+          : 0;
+
+        const flags = [];
+        let score = 50;
+
+        if (evPct >= 8) score += 25;
+        else if (evPct >= 4) score += 15;
+        else if (evPct >= (Number(rules.minEvPct) || 2)) score += 8;
+        else {
+          score -= 20;
+          flags.push("EV sous le seuil (" + evPct + "%)");
+        }
+
+        const legs = Number(gem.legs) || 1;
+        if (gem.isBuilder && legs > (Number(rules.maxBuilderLegs) || 2)) {
+          score -= 20;
+          flags.push("Dépasse " + rules.maxBuilderLegs + " sélections (" + legs + ")");
+        } else if (gem.isBuilder) {
+          score += 5;
+        }
+
+        if (gem.isBuilder && (odds < Number(rules.targetMinOdds) || odds > Number(rules.targetMaxOdds))) {
+          score -= 10;
+          flags.push("Hors cible " + Number(rules.targetMinOdds).toFixed(2) + "–" + Number(rules.targetMaxOdds).toFixed(2));
+        } else if (gem.isBuilder) {
+          score += 10;
+        }
+
+        return {
+          valid: true,
+          evPct,
+          edgePct,
+          stakeUnits,
+          impProbPct: +(impProb * 100).toFixed(2),
+          adjProbPct,
+          score: Math.min(100, Math.max(0, Math.round(score))),
+          flags
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return {
+              rules: { ...DEFAULT_RULES },
+              bets: [...DEMO_BETS],
+              gems: [...DEMO_GEMS],
+              lastBackup: null
+            };
+          }
+          const parsed = JSON.parse(raw);
+          return {
+            rules: { ...DEFAULT_RULES, ...(parsed.rules || {}) },
+            bets: Array.isArray(parsed.bets) ? parsed.bets : [],
+            gems: Array.isArray(parsed.gems) ? parsed.gems : [],
+            lastBackup: parsed.lastBackup || null
+          };
+        } catch (_e) {
+          return {
+            rules: { ...DEFAULT_RULES },
+            bets: [...DEMO_BETS],
+            gems: [...DEMO_GEMS],
+            lastBackup: null
+          };
+        }
+      }
+
+      let state = loadState();
+      let currentPeriod = "all";
+      let currentTab = "dashboard";
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_e) {
+          showToast("Stockage local plein ou indisponible");
+        }
+      }
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add("hidden"), 2400);
+      }
+
+      function formatUnits(u) {
+        const sign = u > 0 ? "+" : "";
+        return sign + Number(u).toFixed(2) + "u";
+      }
+
+      function filterBetsByPeriod(bets, period) {
+        if (period === "all") return bets;
+        const now = Date.now();
+        const startOfToday = new Date();
+        startOfToday.setHours(0, 0, 0, 0);
+        return bets.filter((b) => {
+          const t = new Date(b.dateIso).getTime();
+          if (!Number.isFinite(t)) return true;
+          if (period === "today") return t >= startOfToday.getTime();
+          if (period === "7d") return t >= now - 7 * 86400000;
+          if (period === "30d") return t >= now - 30 * 86400000;
+          return true;
+        });
+      }
+
+      function renderAll() {
+        const hasDemo = state.bets.some((b) => b.isDemo) || state.gems.some((g) => g.isDemo);
+        document.getElementById("demoBanner").classList.toggle("hidden", !hasDemo);
+
+        const todayBets = filterBetsByPeriod(state.bets, "today");
+        const todayPnl = todayBets.reduce((acc, b) => acc + calcPnL(b), 0);
+        const stopBanner = document.getElementById("stopLossBanner");
+        if (todayPnl <= Number(state.rules.dailyStopLossUnits)) {
+          stopBanner.textContent = "Alerte Stop-Loss journalier atteint (" + formatUnits(todayPnl) + " / seuil " + formatUnits(state.rules.dailyStopLossUnits) + "). Évitez de forcer de nouveaux tickets.";
+          stopBanner.classList.remove("hidden");
+        } else {
+          stopBanner.classList.add("hidden");
+        }
+
+        renderDashboard();
+        renderRadar();
+        renderJournal();
+        renderAnalytics();
+        saveState();
+      }
+
+      function renderDashboard() {
+        const scoped = filterBetsByPeriod(state.bets, currentPeriod);
+        const settled = scoped.filter((b) => b.status === "WON" || b.status === "LOST");
+        const wonCount = scoped.filter((b) => b.status === "WON").length;
+        const lostCount = scoped.filter((b) => b.status === "LOST").length;
+
+        const pnlUnits = scoped.reduce((sum, b) => sum + calcPnL(b), 0);
+        const totalStaked = settled.reduce((sum, b) => sum + (Number(b.stake) || 0), 0);
+        const roiPct = totalStaked > 0 ? (pnlUnits / totalStaked) * 100 : 0;
+        const winRate = settled.length > 0 ? (wonCount / settled.length) * 100 : 0;
+
+        const clvVals = scoped.map(calcClvPct).filter((v) => v !== null);
+        const avgClv = clvVals.length > 0 ? clvVals.reduce((a, b) => a + b, 0) / clvVals.length : null;
+
+        const allPnl = state.bets.reduce((sum, b) => sum + calcPnL(b), 0);
+        const currentBr = (Number(state.rules.bankrollUnits) || 100) + allPnl;
+        const pnlCad = pnlUnits * (Number(state.rules.unitValueCad) || 25);
+
+        const kpiPnl = document.getElementById("kpiPnlUnits");
+        kpiPnl.textContent = formatUnits(pnlUnits);
+        kpiPnl.className = "kpi-val " + (pnlUnits > 0 ? "pos" : pnlUnits < 0 ? "neg" : "");
+
+        document.getElementById("kpiPnlCad").textContent = (pnlCad >= 0 ? "+" : "") + pnlCad.toFixed(2) + " CAD";
+
+        const kpiRoi = document.getElementById("kpiRoi");
+        kpiRoi.textContent = (roiPct >= 0 ? "+" : "") + roiPct.toFixed(1) + "%";
+        kpiRoi.className = "kpi-val " + (roiPct > 0 ? "pos" : roiPct < 0 ? "neg" : "");
+
+        document.getElementById("kpiVolume").textContent = totalStaked.toFixed(2) + "u réglées";
+        document.getElementById("kpiWinRate").textContent = winRate.toFixed(1) + "%";
+        document.getElementById("kpiRecord").textContent = wonCount + "W - " + lostCount + "L";
+
+        const kpiClv = document.getElementById("kpiClv");
+        if (avgClv === null) {
+          kpiClv.textContent = "N/A";
+          kpiClv.className = "kpi-val";
+        } else {
+          kpiClv.textContent = (avgClv >= 0 ? "+" : "") + avgClv.toFixed(2) + "%";
+          kpiClv.className = "kpi-val " + (avgClv >= 0 ? "pos" : "neg");
+        }
+
+        document.getElementById("kpiBankroll").textContent = "BR : " + currentBr.toFixed(2) + "u";
+        document.getElementById("chartSummaryTag").textContent = scoped.length + " ticket(s)";
+
+        drawPnlChart(scoped);
+
+        const topGems = [...state.gems]
+          .map((g) => ({ gem: g, res: evaluateGem(g, state.rules) }))
+          .sort((a, b) => b.res.score - a.res.score)
+          .slice(0, 3);
+
+        const gemsContainer = document.
+      function renderRadar() {
+        updateRadarCalculator();
+        const list = document.getElementById("radarList");
+        if (state.gems.length === 0) {
+          list.innerHTML = '<p class="bet-meta">Aucune pépite enregistrée pour l\'instant.</p>';
+          return;
+        }
+        list.innerHTML = state.gems.map((g) => {
+          const res = evaluateGem(g, state.rules);
+          return (
+            '<div class="bet-item">' +
+              '<div class="bet-top">' +
+                '<div>' +
+                  '<div class="bet-title">' + escapeHtml(g.event || "Opportunité") + ' — ' + escapeHtml(g.selection || "Marché") + '</div>' +
+                  '<div class="bet-meta">' + escapeHtml(g.sport + " · " + g.canal + " · @" + Number(g.odds).toFixed(2) + " · Prob " + Number(g.estProb).toFixed(1) + "%") + '</div>' +
+                '</div>' +
+                '<span class="badge b-tag">Score ' + res.score + '/100</span>' +
+              '</div>' +
+              '<div class="bet-meta" style="margin-top:6px;">EV : <strong>' + (res.evPct >= 0 ? "+" : "") + res.evPct + '%</strong> · Edge : <strong>' + (res.edgePct >= 0 ? "+" : "") + res.edgePct + '%</strong> · Mise : <strong>' + res.stakeUnits.toFixed(2) + 'u</strong></div>' +
+              (g.note ? '<div class="bet-meta" style="margin-top:4px;">' + escapeHtml(g.note) + '</div>' : '') +
+              '<div class="btn-row">' +
+                '<button class="btn btn-primary btn-sm" data-gem-to-bet="' + escapeHtml(g.id) + '">Envoyer au Journal</button>' +
+                '<button class="btn btn-danger btn-sm" data-gem-del="' + escapeHtml(g.id) + '">Supprimer</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        list.querySelectorAll("[data-gem-to-bet]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const g = state.gems.find((x) => x.id === btn.dataset.gemToBet);
+            if (!g) return;
+            const res = evaluateGem(g, state.rules);
+            state.bets.unshift({
+              id: "bet-" + Date.now(),
+              isDemo: false,
+              dateIso: new Date().toISOString(),
+              sport: g.sport,
+              canal: g.canal,
+              event: g.event || g.selection,
+              selection: g.selection,
+              odds: Number(g.odds),
+              closingOdds: null,
+              stake: res.stakeUnits > 0 ? res.stakeUnits : 0.5,
+              legs: g.legs || 1,
+              isBuilder: Boolean(g.isBuilder),
+              status: "PENDING",
+              source: "radar"
+            });
+            renderAll();
+            showToast("Ajouté au Journal en Pending");
+          });
+        });
+
+        list.querySelectorAll("[data-gem-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.gems = state.gems.filter((x) => x.id !== btn.dataset.gemDel);
+            renderAll();
+            showToast("Pépite retirée");
+          });
+        });
+      }
+
+      function renderBetCardHtml(b) {
+        const pnl = calcPnL(b);
+        const clv = calcClvPct(b);
+        const statusClass = b.status === "WON" ? "b-won" : b.status === "LOST" ? "b-lost" : b.status === "VOID" ? "b-void" : "b-pending";
+        const pnlClass = pnl > 0 ? "pos" : pnl < 0 ? "neg" : "";
+
+        return (
+          '<div class="bet-item">' +
+            '<div class="bet-top">' +
+              '<div>' +
+                '<div class="bet-title">' + escapeHtml(b.event) + '</div>' +
+                '<div class="bet-meta">' + escapeHtml(b.selection) + ' · <strong>@' + Number(b.odds).toFixed(2) + '</strong> · Mise ' + Number(b.stake).toFixed(2) + 'u</div>' +
+                '<div class="bet-meta">' + escapeHtml(b.sport + " · " + b.canal + (b.isBuilder ? " · Builder (" + b.legs + " legs)" : "")) + (clv !== null ? " · CLV " + (clv >= 0 ? "+" : "") + clv + "%" : "") + '</div>' +
+              '</div>' +
+              '<div style="text-align:right;">' +
+                '<span class="badge ' + statusClass + '">' + escapeHtml(b.status) + '</span>' +
+                (b.status !== "PENDING" ? '<div class="bet-title ' + pnlClass + '" style="margin-top:4px;">' + formatUnits(pnl) + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="btn-row">' +
+              '<button class="btn btn-sm" data-settle="' + escapeHtml(b.id) + '" data-res="WON">Won</button>' +
+              '<button class="btn btn-sm" data-settle="' + escapeHtml(b.id) + '" data-res="LOST">
+      // Événements
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll("#periodPills .pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll("#periodPills .pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          currentPeriod = pill.dataset.period;
+          renderDashboard();
+        });
+      });
+
+      document.getElementById("btnQuickNew").addEventListener("click", () => openBetModal(null));
+      document.getElementById("btnCloseModal").addEventListener("click", closeBetModal);
+      document.getElementById("btnGoRadar").addEventListener("click", () => switchTab("radar"));
+      document.getElementById("btnGoJournal").addEventListener("click", () => switchTab("journal"));
+
+      document.getElementById("btnSubmitBet").addEventListener("click", () => {
+        const odds = parseOdds(document.getElementById("betOdds").value);
+        const stake = Number(document.getElementById("betStake").value);
+        const eventName = document.getElementById("betEvent").value.trim();
+        const selection = document.getElementById("betSelection").value.trim();
+
+        if (!Number.isFinite(odds) || odds <= 1 || !Number.isFinite(stake) || stake <= 0 || (!eventName && !selection)) {
+          showToast("Vérifiez l'affiche/sélection, la cote (>1) et la mise");
+          return;
+        }
+
+        const closingRaw = document.getElementById("betClosing").value.trim();
+        const closingParsed = closingRaw ? parseOdds(closingRaw) : null;
+
+        const editId = document.getElementById("editBetId").value;
+        const payload = {
+          id: editId || ("bet-" + Date.now()),
+          isDemo: false,
+          dateIso: editId ? (state.bets.find((x) => x.id === editId)?.dateIso || new Date().toISOString()) : new Date().toISOString(),
+          sport: document.getElementById("betSport").value,
+          canal: document.getElementById("betCanal").value,
+          event: eventName || selection,
+          selection: selection || eventName,
+          odds
+
+  </script>
+</body>
+</html>
